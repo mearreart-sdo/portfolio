@@ -115,6 +115,242 @@ body.is-page-ready .shared-visual {
   }
 }
 
+/* Home intro — timings follow the reference film (dot → logo → lines → hero) */
+@keyframes home-intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Nav enters from the right. Title words, social links, then the arrow
+   slide in from the left. The hero rises into its slot. */
+@keyframes home-intro-from-left {
+  from {
+    opacity: 0;
+    translate: -48px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes home-intro-fade-left {
+  from {
+    opacity: 0;
+    translate: -18px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes home-intro-from-right {
+  from {
+    opacity: 0;
+    translate: 20px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes home-intro-from-bottom {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes home-intro-title-dot {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  }
+  6.9% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.22, 0.55, 0.25, 1);
+  }
+  30.3% {
+    opacity: 1;
+    transform: translate3d(0, -20px, 0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  37.1% {
+    opacity: 1;
+    transform: translate3d(0, -22px, 0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.65, 0.55);
+  }
+  50.9% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.25, 0.7, 0.4, 1);
+  }
+  57.8% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.3, 0.85, 0.4, 1);
+  }
+  61.3% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.08, 0.8);
+    animation-timing-function: linear;
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.08, 0.8);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+}
+
+@keyframes home-intro-ink {
+  0% { opacity: 0; }
+  18.2% { opacity: 0.08; }
+  36.4% { opacity: 0.36; }
+  54.5% { opacity: 0.62; }
+  72.7% { opacity: 0.83; }
+  100% { opacity: 1; }
+}
+
+html.is-home-intro,
+html.is-home-intro body {
+  overflow: hidden;
+}
+
+html.is-home-intro .site-brand-mark {
+  visibility: hidden;
+}
+
+html.is-home-intro .site-brand-name,
+html.is-home-intro .site-nav,
+html.is-home-intro .site-menu,
+html.is-home-intro .title > span,
+html.is-home-intro .social-links,
+html.is-home-intro .social .arrow,
+html.is-home-intro .tags,
+html.is-home-intro .shared-visual {
+  opacity: 0;
+}
+
+html.is-home-intro .site-header a,
+html.is-home-intro .site-header button,
+html.is-home-intro .stage a {
+  pointer-events: none;
+}
+
+html.is-home-intro.is-home-intro-play .site-brand-name {
+  animation: home-intro-fade 260ms cubic-bezier(0, 0, 0.58, 1) 1160ms both;
+}
+
+html.is-home-intro.is-home-intro-play .site-nav,
+html.is-home-intro.is-home-intro-play .site-menu {
+  animation: home-intro-from-right 280ms cubic-bezier(0, 0, 0.58, 1) 1200ms both;
+}
+
+html.is-home-intro.is-home-intro-play .title > span {
+  animation: home-intro-from-left 380ms cubic-bezier(0.22, 0.8, 0.28, 1) 1400ms both;
+}
+
+html.is-home-intro.is-home-intro-play .title > span:nth-child(2) {
+  animation-delay: 1500ms;
+}
+
+html.is-home-intro.is-home-intro-play .title > span:nth-child(3) {
+  animation-delay: 1600ms;
+}
+
+html.is-home-intro.is-home-intro-play .title-dot {
+  animation: home-intro-title-dot 1600ms linear 2720ms both;
+  transform-origin: center bottom;
+}
+
+html.is-home-intro.is-home-intro-play .tags {
+  animation: home-intro-from-left 380ms cubic-bezier(0.22, 0.8, 0.28, 1) 1720ms both;
+}
+
+html.is-home-intro.is-home-intro-play .social-links,
+html.is-home-intro.is-home-intro-play .social .arrow {
+  animation: home-intro-fade-left 720ms cubic-bezier(0.4, 0, 0.2, 1) 1680ms both;
+}
+
+html.is-home-intro.is-home-intro-play .social .arrow {
+  animation-delay: 2080ms;
+}
+
+html.is-home-intro.is-home-intro-play .shared-visual {
+  animation: home-intro-from-bottom 980ms cubic-bezier(0.25, 0.08, 0.25, 1) 1960ms both;
+}
+
+.home-intro-mark {
+  position: fixed;
+  z-index: 80;
+  top: 0;
+  left: 0;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.home-intro-mark .home-intro-dot,
+.home-intro-mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.home-intro-dot {
+  background: var(--color-accent);
+}
+
+.home-intro-mark img {
+  object-fit: cover;
+  opacity: 0;
+}
+
+html.is-home-intro-play .home-intro-mark img {
+  animation: home-intro-ink 550ms linear 850ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-home-intro .site-brand-mark {
+    visibility: visible !important;
+  }
+
+  html.is-home-intro .site-brand-name,
+  html.is-home-intro .site-nav,
+  html.is-home-intro .site-menu,
+  html.is-home-intro .title > span,
+  html.is-home-intro .social-links,
+  html.is-home-intro .social .arrow,
+  html.is-home-intro .tags,
+  html.is-home-intro .shared-visual {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    animation: none !important;
+  }
+}
+
 /* —— Shell: home + project composition —— */
 .page-shell {
   height: 100%;
@@ -251,7 +487,7 @@ body.is-page-ready .shared-visual {
   position: relative;
   margin: var(--space-64) 0 0;
   width: 100%;
-  aspect-ratio: 2784 / 936;
+  aspect-ratio: 1024 / 344;
   flex-shrink: 0;
 }
 
@@ -430,5 +666,106 @@ body.is-page-ready .shared-visual {
   .page-shell.is-mode-project .project-head,
   .page-shell.is-mode-project .project-rest {
     opacity: 1 !important;
+  }
+}
+
+/* —— About (frame 1440×1024) ——
+   Reuses the home stage grid, header, social, link type, and visual slot.
+   Offsets 252px and 80px are measured on the frame and are not spacing tokens.
+*/
+.page-shell.is-mode-about {
+  height: auto;
+  overflow: visible;
+}
+
+.page-shell.is-mode-about .shell {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.page-shell.is-mode-about .stage {
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+  column-gap: 36px;
+  grid-template-rows: auto auto minmax(var(--visual-h), 1fr);
+}
+
+.page-shell.is-mode-about .about-title {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  max-width: 990px;
+  margin: calc(252px - var(--header-h)) 0 0;
+}
+
+.page-shell.is-mode-about .about-line {
+  display: block;
+}
+
+.page-shell.is-mode-about .social {
+  margin-top: calc(252px - var(--header-h));
+}
+
+.page-shell.is-mode-about .about-lead {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  max-width: 1071px;
+  margin: 80px 0 0;
+}
+
+.page-shell.is-mode-about .visual-slot--home {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.page-shell.is-mode-about .visual-slot--home img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .page-shell.is-mode-about .stage {
+    padding: 0 var(--page-pad-x-mobile) 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-shell.is-mode-about .about-line {
+    display: inline;
+  }
+
+  .page-shell.is-mode-about .about-title {
+    max-width: none;
+    margin-top: var(--space-title-mobile);
+  }
+
+  .page-shell.is-mode-about .about-title,
+  .page-shell.is-mode-about .about-lead,
+  .page-shell.is-mode-about .visual-slot--home {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .page-shell.is-mode-about .about-lead {
+    order: 0;
+    margin: var(--space-48) 0 0;
+  }
+
+  .page-shell.is-mode-about .visual-slot--home {
+    margin-top: var(--space-visual-mobile);
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--visual-mobile-ratio);
   }
 }

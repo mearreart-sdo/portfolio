@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Обо мне</title>
+    <link rel="icon" href="assets/logo.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css?v=69" />
+    <style id="auth-hide">html.auth-pending body{visibility:hidden}</style>
+    <script>
+      if (location.protocol !== "file:") {
+        document.documentElement.classList.add("auth-pending");
+      }
+    </script>
+    <script src="js/auth-config.js"></script>
+    <script src="js/auth.js"></script>
+  </head>
+  <body class="page-shell is-mode-about">
+
+    <header class="site-header" data-site-header>
+      <a class="site-brand" href="index.html" data-nav-home>
+        <img class="site-brand-mark" src="assets/logo.png" width="62" height="62" alt="" />
+        <span class="site-brand-name">I K</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a class="site-nav-link" href="index.html#sfera" data-nav-projects>Проекты</a>
+        <a class="site-nav-link is-current" href="about.html" data-nav-about aria-current="page">Обо мне</a>
+      </nav>
+      <button class="site-menu" type="button" data-site-menu aria-controls="site-nav" aria-expanded="false">Меню</button>
+    </header>
+
+    <div class="shell" data-shell>
+      <section class="stage" data-home-stage aria-label="Обо мне">
+        <h1 class="c-display-sentence about-title"><span class="about-line">Руковожу дизайном</span> <span class="about-line">в IT и финтех: Т1, ВТБ,</span> <span class="about-line">Газпромбанк.</span></h1>
+
+        <div class="social">
+          <img class="arrow" src="assets/arrow.png" width="76" height="68" alt="" />
+          <div class="social-links">
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer">telegram</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">linkedin</a>
+          </div>
+        </div>
+
+        <p class="about-lead c-h2">Выстраиваю и масштабирую дизайн&#8209;функции, создаю дизайн&#8209;системы и слежу, чтобы продуктовый и коммуникационный дизайн работали как единое целое.</p>
+
+        <figure class="visual-slot visual-slot--home">
+          <img src="assets/sfera-cover.jpg" alt="" width="1024" height="344" />
+        </figure>
+      </section>
+    </div>
+
+    <script src="js/page-enter.js?v=20"></script>
+    <script src="js/site-header.js?v=3"></script>
+  </body>
+</html>
